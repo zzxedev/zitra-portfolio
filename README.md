@@ -112,6 +112,12 @@ La compilation vérifie les types puis produit le dossier statique `dist/`. Les 
 
 ## Publication sur GitHub Pages
 
-Chaque envoi sur `main` lance [le déploiement](https://github.com/zzxedev/zitra-portfolio/actions/workflows/pages.yml). GitHub Actions installe les dépendances, compile le portfolio et publie le contenu de `dist/` sur [Zitra Portfolio](https://zzxedev.github.io/zitra-portfolio/). Laisser **Settings → Pages → Source** sur **GitHub Actions**. Le dossier `dist/` reste hors du dépôt.
+GitHub Pages sert [Zitra Portfolio](https://zzxedev.github.io/zitra-portfolio/) depuis **Settings → Pages → Deploy from a branch → main → /docs**. Le dossier `docs/` contient uniquement le site compilé. La commande suivante le régénère puis le teste avec Chrome avant publication.
+
+```powershell
+npm.cmd run build:pages
+```
+
+Après la réussite des tests, inclure les sources modifiées et `docs/` dans le même commit, puis envoyer le commit sur `main`. GitHub Pages actualise le site à chaque modification publiée de `docs/`. Le dossier `dist/` reste réservé aux essais locaux.
 
 Les tests locaux utilisent le même sous-dossier `/zitra-portfolio/` que le site public. Vite génère des chemins relatifs et `MediaSlot` adapte les chemins commençant par `/media/`. Inutile d’ajouter le nom du dépôt dans les données des projets.

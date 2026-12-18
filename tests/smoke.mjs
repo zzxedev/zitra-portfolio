@@ -4,7 +4,11 @@ import { preview } from 'vite'
 import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
-const server = await preview({ base: '/zitra-portfolio/', preview: { host: '127.0.0.1', port: 4195, open: false } })
+const server = await preview({
+  base: '/zitra-portfolio/',
+  build: { outDir: process.argv.includes('--pages') ? 'docs' : 'dist' },
+  preview: { host: '127.0.0.1', port: 4195, open: false },
+})
 const url = server.resolvedUrls.local[0]
 assert.equal(new URL(url).pathname, '/zitra-portfolio/')
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome' })
