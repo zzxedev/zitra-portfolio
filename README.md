@@ -110,4 +110,8 @@ npm.cmd run preview
 
 La compilation vérifie les types puis produit le dossier statique `dist/`. Les tests utilisent Chrome installé localement, Playwright et axe-core. Ils contrôlent la galerie sur neuf tailles d’écran, avec les deux langues, les ancres, le menu mobile, les fiches, le chargement des images et le clavier. Adapter les assertions portant sur les trois rendus après modification de la collection. Le contrôle automatisé d’accessibilité ne remplace pas un essai manuel avec un lecteur d’écran.
 
-Pour la mise en ligne à la racine d’un domaine, déployer le contenu de `dist/`. Aucun hébergement n’est configuré. L’aperçu HTML fourni séparément est un instantané autonome de cette version. Relancer Vite pour voir les changements des sources.
+## Publication sur GitHub Pages
+
+Chaque envoi sur `main` lance [le déploiement](https://github.com/zzxedev/zitra-portfolio/actions/workflows/pages.yml). GitHub Actions installe les dépendances, compile le portfolio et publie le contenu de `dist/` sur [Zitra Portfolio](https://zzxedev.github.io/zitra-portfolio/). Laisser **Settings → Pages → Source** sur **GitHub Actions**. Le dossier `dist/` reste hors du dépôt.
+
+Les tests locaux utilisent le même sous-dossier `/zitra-portfolio/` que le site public. Vite génère des chemins relatifs et `MediaSlot` adapte les chemins commençant par `/media/`. Inutile d’ajouter le nom du dépôt dans les données des projets.

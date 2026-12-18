@@ -5,6 +5,8 @@ import { profile } from './src/data/profile.ts'
 import { copy } from './src/i18n/copy.ts'
 
 export default defineConfig({
+  // Keep the static build usable both at / and under a GitHub Pages project path.
+  base: './',
   plugins: [
     react(), tailwindcss(),
     {
